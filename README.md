@@ -4,7 +4,7 @@
 
 # CubeDSA
 
-Interactive 3D Data Structures & Algorithms visualizer built with React 19, TypeScript, Vite, Tailwind CSS v4, and Three.js (`@react-three/fiber` / `@react-three/drei`), paired with an Express + Gemini API backend in an npm workspaces monorepo.
+Interactive 3D Data Structures & Algorithms visualizer built with React,TypeScript, Vite, Tailwind CSS v4, and Three.js (`@react-three/fiber` / `@react-three/drei`), paired with an Express + Gemini API backend in an npm workspaces.
 
 
 
