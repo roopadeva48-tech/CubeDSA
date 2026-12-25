@@ -88,10 +88,10 @@ export function SignInPage({
     >
       <form onSubmit={handleSubmit} className="space-y-4" noValidate>
         {/* Username Row */}
-        <div className="border-b border-white/[0.08] pb-2.5 focus-within:border-[#F4B684]/50 transition-colors">
+        <div className="border-b border-[#8C7D6D]/25 pb-2.5 focus-within:border-[#EAE0CE]/65 transition-colors">
           <label
             htmlFor="signin-username"
-            className="block text-[11px] font-medium text-[#8A857E]"
+            className="block text-[11px] font-medium text-[#B5A798]"
           >
             Username
           </label>
@@ -103,17 +103,17 @@ export function SignInPage({
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               placeholder="alex_chen"
-              className="w-full bg-transparent text-sm text-[#EFECE6] placeholder:text-[#55524D] focus:outline-none"
+              className="w-full bg-transparent text-sm text-[#F2EAE0] placeholder:text-[#7A6B63] focus:outline-none"
             />
-            <User className="h-4 w-4 shrink-0 text-[#8A857E]" />
+            <User className="h-4 w-4 shrink-0 text-[#B5A798]" />
           </div>
         </div>
 
         {/* Email Row */}
-        <div className="border-b border-white/[0.08] pb-2.5 focus-within:border-[#F4B684]/50 transition-colors">
+        <div className="border-b border-[#8C7D6D]/25 pb-2.5 focus-within:border-[#EAE0CE]/65 transition-colors">
           <label
             htmlFor="signin-email"
-            className="block text-[11px] font-medium text-[#8A857E]"
+            className="block text-[11px] font-medium text-[#B5A798]"
           >
             Email
           </label>
@@ -125,17 +125,17 @@ export function SignInPage({
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="sophia.black@gmail.com"
-              className="w-full bg-transparent text-sm text-[#EFECE6] placeholder:text-[#55524D] focus:outline-none"
+              className="w-full bg-transparent text-sm text-[#F2EAE0] placeholder:text-[#7A6B63] focus:outline-none"
             />
-            <Mail className="h-4 w-4 shrink-0 text-[#8A857E]" />
+            <Mail className="h-4 w-4 shrink-0 text-[#B5A798]" />
           </div>
         </div>
 
         {/* Password Row */}
-        <div className="border-b border-white/[0.08] pb-2.5 focus-within:border-[#F4B684]/50 transition-colors">
+        <div className="border-b border-[#8C7D6D]/25 pb-2.5 focus-within:border-[#EAE0CE]/65 transition-colors">
           <label
             htmlFor="signin-password"
-            className="block text-[11px] font-medium text-[#8A857E]"
+            className="block text-[11px] font-medium text-[#B5A798]"
           >
             Password
           </label>
@@ -148,13 +148,13 @@ export function SignInPage({
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••••••"
-              className="w-full bg-transparent text-sm text-[#EFECE6] placeholder:text-[#55524D] focus:outline-none"
+              className="w-full bg-transparent text-sm text-[#F2EAE0] placeholder:text-[#7A6B63] focus:outline-none"
             />
             <button
               type="button"
               onClick={() => setShowPassword((s) => !s)}
               aria-label={showPassword ? 'Hide password' : 'Show password'}
-              className="rounded p-0.5 text-[#8A857E] hover:text-[#EFECE6] transition-colors cursor-pointer"
+              className="rounded p-0.5 text-[#B5A798] hover:text-[#EAE0CE] transition-colors cursor-pointer"
             >
               {showPassword ? (
                 <EyeOff className="h-4 w-4" />
@@ -172,13 +172,13 @@ export function SignInPage({
             role="checkbox"
             aria-checked={rememberMe}
             onClick={() => setRememberMe((r) => !r)}
-            className="inline-flex items-center gap-2 text-[#A49E96] hover:text-[#EFECE6] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 text-[#B5A798] hover:text-[#F2EAE0] transition-colors cursor-pointer"
           >
             <span
               className={`flex h-4 w-4 items-center justify-center rounded-[5px] border transition-colors ${
                 rememberMe
-                  ? 'border-[#F4B17F] bg-[#F4B17F] text-[#141416]'
-                  : 'border-white/20 bg-transparent text-transparent'
+                  ? 'border-[#EAE0CE] bg-[#EAE0CE] text-[#2A1318]'
+                  : 'border-[#8C7D6D]/50 bg-transparent text-transparent'
               }`}
             >
               <Check className="h-3 w-3 stroke-[3]" />
@@ -194,7 +194,7 @@ export function SignInPage({
                 'Use your registered username or email, or continue with Google.'
               );
             }}
-            className="font-medium text-[#D99B6C] hover:text-[#F4B684] transition-colors cursor-pointer"
+            className="font-medium text-[#D6C4AE] hover:text-[#EAE0CE] transition-colors cursor-pointer"
           >
             Forgot password?
           </button>
@@ -203,23 +203,23 @@ export function SignInPage({
         {error && (
           <div
             role="alert"
-            className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-200"
+            className="rounded-xl border border-rose-300/30 bg-rose-950/50 px-3.5 py-2.5 text-xs text-rose-100"
           >
             {error}
           </div>
         )}
 
         {infoMsg && (
-          <div className="rounded-xl border border-[#F4B684]/25 bg-[#F4B684]/10 px-3.5 py-2.5 text-xs text-[#F5EAD9]">
+          <div className="rounded-xl border border-[#8C7D6D]/35 bg-[#381B21]/80 px-3.5 py-2.5 text-xs text-[#EAE0CE]">
             {infoMsg}
           </div>
         )}
 
-        {/* Warm Ivory-to-Peach Gradient Pill CTA */}
+        {/* Cream-to-Taupe Pill CTA */}
         <button
           type="submit"
           disabled={submitting}
-          className="mt-2 h-12 w-full rounded-full bg-gradient-to-r from-[#ECE6DC] via-[#F4D8BE] to-[#F4B684] text-sm font-semibold text-[#141416] shadow-[0_8px_24px_rgba(244,182,132,0.2)] hover:brightness-105 active:scale-[0.99] transition-all cursor-pointer disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4B684]"
+          className="mt-2 h-12 w-full rounded-full bg-gradient-to-r from-[#F4EDE1] via-[#E6DAC6] to-[#B7A693] text-sm font-semibold text-[#231014] shadow-[0_10px_28px_rgba(12,4,6,0.45)] hover:brightness-105 active:scale-[0.99] transition-all cursor-pointer disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAE0CE]"
         >
           {submitting ? 'Signing in…' : 'Sign in'}
         </button>

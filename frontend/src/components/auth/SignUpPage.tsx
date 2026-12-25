@@ -102,10 +102,10 @@ export function SignUpPage({
     >
       <form onSubmit={handleSubmit} className="space-y-4" noValidate>
         {/* Username Row */}
-        <div className="border-b border-white/[0.08] pb-2.5 focus-within:border-[#F4B684]/50 transition-colors">
+        <div className="border-b border-[#8C7D6D]/25 pb-2.5 focus-within:border-[#EAE0CE]/65 transition-colors">
           <label
             htmlFor="signup-username"
-            className="block text-[11px] font-medium text-[#8A857E]"
+            className="block text-[11px] font-medium text-[#B5A798]"
           >
             Username
           </label>
@@ -118,17 +118,17 @@ export function SignUpPage({
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               placeholder="sophia_black"
-              className="w-full bg-transparent text-sm text-[#EFECE6] placeholder:text-[#55524D] focus:outline-none"
+              className="w-full bg-transparent text-sm text-[#F2EAE0] placeholder:text-[#7A6B63] focus:outline-none"
             />
-            <User className="h-4 w-4 shrink-0 text-[#8A857E]" />
+            <User className="h-4 w-4 shrink-0 text-[#B5A798]" />
           </div>
         </div>
 
         {/* Email Row */}
-        <div className="border-b border-white/[0.08] pb-2.5 focus-within:border-[#F4B684]/50 transition-colors">
+        <div className="border-b border-[#8C7D6D]/25 pb-2.5 focus-within:border-[#EAE0CE]/65 transition-colors">
           <label
             htmlFor="signup-email"
-            className="block text-[11px] font-medium text-[#8A857E]"
+            className="block text-[11px] font-medium text-[#B5A798]"
           >
             Email
           </label>
@@ -141,17 +141,17 @@ export function SignUpPage({
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="sophia.black@gmail.com"
-              className="w-full bg-transparent text-sm text-[#EFECE6] placeholder:text-[#55524D] focus:outline-none"
+              className="w-full bg-transparent text-sm text-[#F2EAE0] placeholder:text-[#7A6B63] focus:outline-none"
             />
-            <Mail className="h-4 w-4 shrink-0 text-[#8A857E]" />
+            <Mail className="h-4 w-4 shrink-0 text-[#B5A798]" />
           </div>
         </div>
 
         {/* Password Row */}
-        <div className="border-b border-white/[0.08] pb-2.5 focus-within:border-[#F4B684]/50 transition-colors">
+        <div className="border-b border-[#8C7D6D]/25 pb-2.5 focus-within:border-[#EAE0CE]/65 transition-colors">
           <label
             htmlFor="signup-password"
-            className="block text-[11px] font-medium text-[#8A857E]"
+            className="block text-[11px] font-medium text-[#B5A798]"
           >
             Password
           </label>
@@ -164,13 +164,13 @@ export function SignUpPage({
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••••••"
-              className="w-full bg-transparent text-sm text-[#EFECE6] placeholder:text-[#55524D] focus:outline-none"
+              className="w-full bg-transparent text-sm text-[#F2EAE0] placeholder:text-[#7A6B63] focus:outline-none"
             />
             <button
               type="button"
               onClick={() => setShowPassword((s) => !s)}
               aria-label={showPassword ? 'Hide password' : 'Show password'}
-              className="rounded p-0.5 text-[#8A857E] hover:text-[#EFECE6] transition-colors cursor-pointer"
+              className="rounded p-0.5 text-[#B5A798] hover:text-[#EAE0CE] transition-colors cursor-pointer"
             >
               {showPassword ? (
                 <EyeOff className="h-4 w-4" />
@@ -187,7 +187,7 @@ export function SignUpPage({
             <div
               key={rule.label}
               className={`flex items-center gap-1 text-[11px] transition-colors ${
-                rule.met ? 'text-[#F4B684]' : 'text-[#6A6660]'
+                rule.met ? 'text-[#EAE0CE]' : 'text-[#8C7D6D]'
               }`}
             >
               <Check
@@ -203,17 +203,17 @@ export function SignUpPage({
         {error && (
           <div
             role="alert"
-            className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-200"
+            className="rounded-xl border border-rose-300/30 bg-rose-950/50 px-3.5 py-2.5 text-xs text-rose-100"
           >
             {error}
           </div>
         )}
 
-        {/* Warm Ivory-to-Peach Gradient Pill CTA */}
+        {/* Cream-to-Taupe Pill CTA */}
         <button
           type="submit"
           disabled={submitting}
-          className="mt-2 h-12 w-full rounded-full bg-gradient-to-r from-[#ECE6DC] via-[#F4D8BE] to-[#F4B684] text-sm font-semibold text-[#141416] shadow-[0_8px_24px_rgba(244,182,132,0.2)] hover:brightness-105 active:scale-[0.99] transition-all cursor-pointer disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4B684]"
+          className="mt-2 h-12 w-full rounded-full bg-gradient-to-r from-[#F4EDE1] via-[#E6DAC6] to-[#B7A693] text-sm font-semibold text-[#231014] shadow-[0_10px_28px_rgba(12,4,6,0.45)] hover:brightness-105 active:scale-[0.99] transition-all cursor-pointer disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAE0CE]"
         >
           {submitting ? 'Creating account…' : 'Create account'}
         </button>
