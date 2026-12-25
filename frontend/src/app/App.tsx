@@ -80,11 +80,12 @@ import {
 
 type AppRoute = 'visualizer' | 'signin' | 'signup';
 
-function parseRoute(pathname: string): AppRoute {
+function parseRoute(pathname: string, hasSession: boolean): AppRoute {
   const clean = pathname.replace(/\/+$/, '').toLowerCase() || '/';
   if (clean === '/login' || clean === '/signin') return 'signin';
   if (clean === '/register' || clean === '/signup') return 'signup';
-  return 'visualizer';
+  if (clean === '/visualizer') return 'visualizer';
+  return hasSession ? 'visualizer' : 'signin';
 }
 
 function generateUniqueRandoms(count: number, min = 5, max = 96, sorted = false): number[] {
@@ -97,11 +98,13 @@ function generateUniqueRandoms(count: number, min = 5, max = 96, sorted = false)
 }
 
 export default function App() {
-  const [route, setRoute] = useState<AppRoute>(() =>
-    typeof window !== 'undefined' ? parseRoute(window.location.pathname) : 'visualizer'
-  );
   const [session, setSession] = useState<AuthSession | null>(() =>
     typeof window !== 'undefined' ? loadSession() : null
+  );
+  const [route, setRoute] = useState<AppRoute>(() =>
+    typeof window !== 'undefined'
+      ? parseRoute(window.location.pathname, Boolean(loadSession()))
+      : 'signin'
   );
   const [mode, setMode] = useState<VisualizerMode>('lattice');
   const [algorithm, setAlgorithm] = useState<AlgorithmId>('astar');
@@ -646,7 +649,7 @@ export default function App() {
         ? '/login'
         : nextRoute === 'signup'
           ? '/register'
-          : '/';
+          : '/visualizer';
     if (window.location.pathname !== path) {
       window.history.pushState({}, '', path);
     }
@@ -656,7 +659,7 @@ export default function App() {
 
   useEffect(() => {
     const onPopState = () => {
-      setRoute(parseRoute(window.location.pathname));
+      setRoute(parseRoute(window.location.pathname, Boolean(loadSession())));
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
