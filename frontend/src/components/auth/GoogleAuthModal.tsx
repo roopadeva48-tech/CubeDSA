@@ -99,27 +99,27 @@ export function GoogleAuthModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="google-auth-title"
     >
-      <div className="w-full max-w-md rounded-2xl border border-white/15 bg-[#0D1224] p-6 shadow-2xl">
-        <div className="flex items-start justify-between gap-3 pb-4 border-b border-white/10">
+      <div className="w-full max-w-md rounded-3xl border border-white/[0.08] bg-[#141416] p-6 shadow-2xl">
+        <div className="flex items-start justify-between gap-3 pb-4 border-b border-white/[0.08]">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 border border-white/10">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#1C1C1F] border border-white/[0.08]">
               <GoogleIcon className="h-5 w-5" />
             </div>
             <div>
               <h2
                 id="google-auth-title"
-                className="text-base font-semibold text-white"
+                className="text-base font-semibold text-[#F5EAD9]"
               >
                 {mode === 'signup'
                   ? 'Sign up with Google'
                   : 'Sign in with Google'}
               </h2>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-[#8A857E]">
                 Choose a Google account to continue to CubeDSA
               </p>
             </div>
@@ -129,53 +129,53 @@ export function GoogleAuthModal({
             disabled={loading}
             onClick={onClose}
             aria-label="Close Google sign-in dialog"
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
+            className="rounded-lg p-1.5 text-[#8A857E] hover:bg-white/10 hover:text-[#EFECE6] transition-colors cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
         <div className="mt-4 space-y-2">
-          <p className="text-xs font-medium text-slate-400">Quick accounts</p>
+          <p className="text-xs font-medium text-[#8A857E]">Quick accounts</p>
           {SUGGESTED_ACCOUNTS.map((acct) => (
             <button
               key={acct.email}
               type="button"
               disabled={loading}
               onClick={() => handleQuickPick(acct)}
-              className="flex w-full items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-left hover:border-[#A16EE8]/60 hover:bg-[#A16EE8]/10 transition-colors cursor-pointer disabled:opacity-50"
+              className="flex w-full items-center justify-between gap-3 rounded-2xl border border-white/[0.08] bg-[#1C1C1F] px-3.5 py-2.5 text-left hover:border-[#F4B684]/50 hover:bg-[#232327] transition-colors cursor-pointer disabled:opacity-50"
             >
               <div className="flex items-center gap-3 min-w-0">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#A16EE8]/25 text-xs font-bold text-[#C4B5FD]">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F4B684]/20 text-xs font-bold text-[#F4D8BE]">
                   {acct.initials}
                 </span>
                 <div className="min-w-0">
-                  <div className="text-sm font-medium text-white truncate">
+                  <div className="text-sm font-medium text-[#EFECE6] truncate">
                     {acct.name}
                   </div>
-                  <div className="text-xs text-slate-400 truncate">
+                  <div className="text-xs text-[#8A857E] truncate">
                     {acct.email}
                   </div>
                 </div>
               </div>
-              <ArrowRight className="h-4 w-4 shrink-0 text-slate-400" />
+              <ArrowRight className="h-4 w-4 shrink-0 text-[#8A857E]" />
             </button>
           ))}
         </div>
 
         <div className="my-4 flex items-center gap-3">
-          <div className="h-px flex-1 bg-white/10" />
-          <span className="text-[11px] uppercase tracking-wider text-slate-500">
+          <div className="h-px flex-1 bg-white/[0.08]" />
+          <span className="text-[11px] uppercase tracking-wider text-[#6A6660]">
             or use another Google account
           </span>
-          <div className="h-px flex-1 bg-white/10" />
+          <div className="h-px flex-1 bg-white/[0.08]" />
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-3">
           <div>
             <label
               htmlFor="google-email"
-              className="block text-xs font-medium text-slate-300 mb-1"
+              className="block text-xs font-medium text-[#A49E96] mb-1"
             >
               Google Email ID
             </label>
@@ -186,16 +186,16 @@ export function GoogleAuthModal({
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@gmail.com"
-              className="w-full rounded-xl border border-white/12 bg-slate-950/75 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-[#A16EE8] focus:outline-none focus:ring-2 focus:ring-[#A16EE8]/30"
+              className="w-full rounded-xl border border-white/[0.08] bg-[#1C1C1F] px-3.5 py-2.5 text-sm text-[#EFECE6] placeholder:text-[#55524D] focus:border-[#F4B684]/60 focus:outline-none"
             />
           </div>
 
           <div>
             <label
               htmlFor="google-username"
-              className="block text-xs font-medium text-slate-300 mb-1"
+              className="block text-xs font-medium text-[#A49E96] mb-1"
             >
-              Display Username <span className="text-slate-500">(optional)</span>
+              Display Username <span className="text-[#6A6660]">(optional)</span>
             </label>
             <input
               id="google-username"
@@ -203,7 +203,7 @@ export function GoogleAuthModal({
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               placeholder="your_username"
-              className="w-full rounded-xl border border-white/12 bg-slate-950/75 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-[#A16EE8] focus:outline-none focus:ring-2 focus:ring-[#A16EE8]/30"
+              className="w-full rounded-xl border border-white/[0.08] bg-[#1C1C1F] px-3.5 py-2.5 text-sm text-[#EFECE6] placeholder:text-[#55524D] focus:border-[#F4B684]/60 focus:outline-none"
             />
           </div>
 
@@ -216,7 +216,7 @@ export function GoogleAuthModal({
           <button
             type="submit"
             disabled={loading}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-slate-950 hover:bg-slate-100 transition-colors cursor-pointer disabled:opacity-50"
+            className="flex h-11 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#ECE6DC] via-[#F4D8BE] to-[#F4B684] px-4 text-sm font-semibold text-[#141416] hover:brightness-105 transition-all cursor-pointer disabled:opacity-50"
           >
             <GoogleIcon className="h-4 w-4" />
             {loading ? 'Connecting…' : 'Continue with this account'}

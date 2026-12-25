@@ -1,5 +1,5 @@
 import { FormEvent, useState } from 'react';
-import { Eye, EyeOff, Lock, Mail, User } from 'lucide-react';
+import { Check, Eye, EyeOff, Lock, Mail, User } from 'lucide-react';
 import { AuthSession, authService } from '../../services/authService';
 import { AuthLayout } from './AuthLayout';
 import { GoogleAuthModal } from './GoogleAuthModal';
@@ -21,14 +21,17 @@ export function SignInPage({
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [infoMsg, setInfoMsg] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [googleOpen, setGoogleOpen] = useState(false);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    setInfoMsg(null);
     const identifier = email.trim() || username.trim();
+
     if (!identifier) {
-      setError('Please enter your username or email ID.');
+      setError('Please enter your username or email.');
       return;
     }
     if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
@@ -74,8 +77,8 @@ export function SignInPage({
   return (
     <AuthLayout
       mode="signin"
-      title="Sign in to your account"
-      subtitle="Enter your username or email ID and password to continue."
+      heading="Welcome"
+      subtitle="Sign in to continue to your CubeDSA workspace"
       onSwitchMode={(next) => {
         if (next === 'signup') onSwitchToSignUp();
       }}
@@ -84,15 +87,15 @@ export function SignInPage({
       googleDisabled={submitting}
     >
       <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-        <div>
+        {/* Username Row */}
+        <div className="border-b border-white/[0.08] pb-2.5 focus-within:border-[#F4B684]/50 transition-colors">
           <label
             htmlFor="signin-username"
-            className="block text-xs font-medium text-slate-300 mb-1.5"
+            className="block text-[11px] font-medium text-[#8A857E]"
           >
             Username
           </label>
-          <div className="relative">
-            <User className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+          <div className="mt-1 flex items-center justify-between gap-2">
             <input
               id="signin-username"
               type="text"
@@ -100,44 +103,43 @@ export function SignInPage({
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               placeholder="alex_chen"
-              className="w-full rounded-xl border border-white/12 bg-slate-950/75 py-2.5 pl-10 pr-3.5 text-sm text-white placeholder:text-slate-500 focus:border-[#A16EE8] focus:outline-none focus:ring-2 focus:ring-[#A16EE8]/30"
+              className="w-full bg-transparent text-sm text-[#EFECE6] placeholder:text-[#55524D] focus:outline-none"
             />
+            <User className="h-4 w-4 shrink-0 text-[#8A857E]" />
           </div>
         </div>
 
-        <div>
+        {/* Email Row */}
+        <div className="border-b border-white/[0.08] pb-2.5 focus-within:border-[#F4B684]/50 transition-colors">
           <label
             htmlFor="signin-email"
-            className="block text-xs font-medium text-slate-300 mb-1.5"
+            className="block text-[11px] font-medium text-[#8A857E]"
           >
-            Email ID
+            Email
           </label>
-          <div className="relative">
-            <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+          <div className="mt-1 flex items-center justify-between gap-2">
             <input
               id="signin-email"
               type="email"
               autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@example.com"
-              className="w-full rounded-xl border border-white/12 bg-slate-950/75 py-2.5 pl-10 pr-3.5 text-sm text-white placeholder:text-slate-500 focus:border-[#A16EE8] focus:outline-none focus:ring-2 focus:ring-[#A16EE8]/30"
+              placeholder="sophia.black@gmail.com"
+              className="w-full bg-transparent text-sm text-[#EFECE6] placeholder:text-[#55524D] focus:outline-none"
             />
+            <Mail className="h-4 w-4 shrink-0 text-[#8A857E]" />
           </div>
-          <p className="mt-1 text-[11px] text-slate-500">
-            Sign in using either your username or email ID.
-          </p>
         </div>
 
-        <div>
+        {/* Password Row */}
+        <div className="border-b border-white/[0.08] pb-2.5 focus-within:border-[#F4B684]/50 transition-colors">
           <label
             htmlFor="signin-password"
-            className="block text-xs font-medium text-slate-300 mb-1.5"
+            className="block text-[11px] font-medium text-[#8A857E]"
           >
             Password
           </label>
-          <div className="relative">
-            <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+          <div className="mt-1 flex items-center justify-between gap-2">
             <input
               id="signin-password"
               type={showPassword ? 'text' : 'password'}
@@ -145,64 +147,82 @@ export function SignInPage({
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="Enter your password"
-              className="w-full rounded-xl border border-white/12 bg-slate-950/75 py-2.5 pl-10 pr-10 text-sm text-white placeholder:text-slate-500 focus:border-[#A16EE8] focus:outline-none focus:ring-2 focus:ring-[#A16EE8]/30"
+              placeholder="••••••••••••"
+              className="w-full bg-transparent text-sm text-[#EFECE6] placeholder:text-[#55524D] focus:outline-none"
             />
             <button
               type="button"
               onClick={() => setShowPassword((s) => !s)}
               aria-label={showPassword ? 'Hide password' : 'Show password'}
-              className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 text-slate-400 hover:text-white cursor-pointer"
+              className="rounded p-0.5 text-[#8A857E] hover:text-[#EFECE6] transition-colors cursor-pointer"
             >
               {showPassword ? (
                 <EyeOff className="h-4 w-4" />
               ) : (
-                <Eye className="h-4 w-4" />
+                <Lock className="h-4 w-4" />
               )}
             </button>
           </div>
         </div>
 
-        <div className="flex items-center justify-between text-xs">
-          <label className="inline-flex items-center gap-2 text-slate-300 cursor-pointer">
-            <input
-              type="checkbox"
-              checked={rememberMe}
-              onChange={(e) => setRememberMe(e.target.checked)}
-              className="h-3.5 w-3.5 rounded border-white/20 bg-slate-950 text-[#A16EE8] focus:ring-[#A16EE8]"
-            />
-            Remember this device
-          </label>
-          <span className="text-slate-500">Min. 8 characters</span>
+        {/* Remember Me + Forgot Password */}
+        <div className="flex items-center justify-between pt-1 text-xs">
+          <button
+            type="button"
+            role="checkbox"
+            aria-checked={rememberMe}
+            onClick={() => setRememberMe((r) => !r)}
+            className="inline-flex items-center gap-2 text-[#A49E96] hover:text-[#EFECE6] transition-colors cursor-pointer"
+          >
+            <span
+              className={`flex h-4 w-4 items-center justify-center rounded-[5px] border transition-colors ${
+                rememberMe
+                  ? 'border-[#F4B17F] bg-[#F4B17F] text-[#141416]'
+                  : 'border-white/20 bg-transparent text-transparent'
+              }`}
+            >
+              <Check className="h-3 w-3 stroke-[3]" />
+            </span>
+            <span>Remember me</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setError(null);
+              setInfoMsg(
+                'Use your registered username or email, or continue with Google.'
+              );
+            }}
+            className="font-medium text-[#D99B6C] hover:text-[#F4B684] transition-colors cursor-pointer"
+          >
+            Forgot password?
+          </button>
         </div>
 
         {error && (
           <div
             role="alert"
-            className="rounded-xl border border-rose-500/35 bg-rose-500/12 px-3.5 py-2.5 text-xs text-rose-200"
+            className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-200"
           >
             {error}
           </div>
         )}
 
+        {infoMsg && (
+          <div className="rounded-xl border border-[#F4B684]/25 bg-[#F4B684]/10 px-3.5 py-2.5 text-xs text-[#F5EAD9]">
+            {infoMsg}
+          </div>
+        )}
+
+        {/* Warm Ivory-to-Peach Gradient Pill CTA */}
         <button
           type="submit"
           disabled={submitting}
-          className="w-full rounded-xl bg-[#A16EE8] py-2.5 text-sm font-semibold text-slate-950 shadow-lg shadow-[#A16EE8]/20 hover:bg-[#b589f2] transition-colors cursor-pointer disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2BEBE]"
+          className="mt-2 h-12 w-full rounded-full bg-gradient-to-r from-[#ECE6DC] via-[#F4D8BE] to-[#F4B684] text-sm font-semibold text-[#141416] shadow-[0_8px_24px_rgba(244,182,132,0.2)] hover:brightness-105 active:scale-[0.99] transition-all cursor-pointer disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4B684]"
         >
-          {submitting ? 'Signing in…' : 'Sign In'}
+          {submitting ? 'Signing in…' : 'Sign in'}
         </button>
-
-        <p className="text-center text-xs text-slate-400 pt-1">
-          Don&apos;t have an account?{' '}
-          <button
-            type="button"
-            onClick={onSwitchToSignUp}
-            className="font-semibold text-[#C4B5FD] hover:text-[#F2BEBE] transition-colors cursor-pointer"
-          >
-            Create one
-          </button>
-        </p>
       </form>
 
       <GoogleAuthModal

@@ -25,10 +25,10 @@ export function SignUpPage({
 
   const passwordRules = useMemo(
     () => [
-      { label: 'At least 8 characters', met: password.length >= 8 },
-      { label: 'Contains a letter', met: /[a-zA-Z]/.test(password) },
+      { label: '8+ chars', met: password.length >= 8 },
+      { label: 'Letter', met: /[a-zA-Z]/.test(password) },
       {
-        label: 'Contains a number or symbol',
+        label: 'Number/symbol',
         met: /[\d!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?]/.test(password),
       },
     ],
@@ -91,8 +91,8 @@ export function SignUpPage({
   return (
     <AuthLayout
       mode="signup"
-      title="Create your account"
-      subtitle="Set up your CubeDSA profile to save progress and personalize your lab."
+      heading="Create account"
+      subtitle="Join CubeDSA to explore algorithms in 3D"
       onSwitchMode={(next) => {
         if (next === 'signin') onSwitchToSignIn();
       }}
@@ -101,15 +101,15 @@ export function SignUpPage({
       googleDisabled={submitting}
     >
       <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-        <div>
+        {/* Username Row */}
+        <div className="border-b border-white/[0.08] pb-2.5 focus-within:border-[#F4B684]/50 transition-colors">
           <label
             htmlFor="signup-username"
-            className="block text-xs font-medium text-slate-300 mb-1.5"
+            className="block text-[11px] font-medium text-[#8A857E]"
           >
             Username
           </label>
-          <div className="relative">
-            <User className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+          <div className="mt-1 flex items-center justify-between gap-2">
             <input
               id="signup-username"
               type="text"
@@ -117,21 +117,22 @@ export function SignUpPage({
               required
               value={username}
               onChange={(e) => setUsername(e.target.value)}
-              placeholder="alex_chen"
-              className="w-full rounded-xl border border-white/12 bg-slate-950/75 py-2.5 pl-10 pr-3.5 text-sm text-white placeholder:text-slate-500 focus:border-[#A16EE8] focus:outline-none focus:ring-2 focus:ring-[#A16EE8]/30"
+              placeholder="sophia_black"
+              className="w-full bg-transparent text-sm text-[#EFECE6] placeholder:text-[#55524D] focus:outline-none"
             />
+            <User className="h-4 w-4 shrink-0 text-[#8A857E]" />
           </div>
         </div>
 
-        <div>
+        {/* Email Row */}
+        <div className="border-b border-white/[0.08] pb-2.5 focus-within:border-[#F4B684]/50 transition-colors">
           <label
             htmlFor="signup-email"
-            className="block text-xs font-medium text-slate-300 mb-1.5"
+            className="block text-[11px] font-medium text-[#8A857E]"
           >
-            Email ID
+            Email
           </label>
-          <div className="relative">
-            <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+          <div className="mt-1 flex items-center justify-between gap-2">
             <input
               id="signup-email"
               type="email"
@@ -139,21 +140,22 @@ export function SignUpPage({
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@example.com"
-              className="w-full rounded-xl border border-white/12 bg-slate-950/75 py-2.5 pl-10 pr-3.5 text-sm text-white placeholder:text-slate-500 focus:border-[#A16EE8] focus:outline-none focus:ring-2 focus:ring-[#A16EE8]/30"
+              placeholder="sophia.black@gmail.com"
+              className="w-full bg-transparent text-sm text-[#EFECE6] placeholder:text-[#55524D] focus:outline-none"
             />
+            <Mail className="h-4 w-4 shrink-0 text-[#8A857E]" />
           </div>
         </div>
 
-        <div>
+        {/* Password Row */}
+        <div className="border-b border-white/[0.08] pb-2.5 focus-within:border-[#F4B684]/50 transition-colors">
           <label
             htmlFor="signup-password"
-            className="block text-xs font-medium text-slate-300 mb-1.5"
+            className="block text-[11px] font-medium text-[#8A857E]"
           >
             Password
           </label>
-          <div className="relative">
-            <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+          <div className="mt-1 flex items-center justify-between gap-2">
             <input
               id="signup-password"
               type={showPassword ? 'text' : 'password'}
@@ -161,69 +163,60 @@ export function SignUpPage({
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="Create a strong password"
-              className="w-full rounded-xl border border-white/12 bg-slate-950/75 py-2.5 pl-10 pr-10 text-sm text-white placeholder:text-slate-500 focus:border-[#A16EE8] focus:outline-none focus:ring-2 focus:ring-[#A16EE8]/30"
+              placeholder="••••••••••••"
+              className="w-full bg-transparent text-sm text-[#EFECE6] placeholder:text-[#55524D] focus:outline-none"
             />
             <button
               type="button"
               onClick={() => setShowPassword((s) => !s)}
               aria-label={showPassword ? 'Hide password' : 'Show password'}
-              className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 text-slate-400 hover:text-white cursor-pointer"
+              className="rounded p-0.5 text-[#8A857E] hover:text-[#EFECE6] transition-colors cursor-pointer"
             >
               {showPassword ? (
                 <EyeOff className="h-4 w-4" />
               ) : (
-                <Eye className="h-4 w-4" />
+                <Lock className="h-4 w-4" />
               )}
             </button>
           </div>
+        </div>
 
-          <div className="mt-2 grid grid-cols-1 gap-1 sm:grid-cols-3">
-            {passwordRules.map((rule) => (
-              <div
-                key={rule.label}
-                className={`flex items-center gap-1.5 text-[11px] ${
-                  rule.met ? 'text-emerald-300' : 'text-slate-500'
+        {/* Subtle Password Rules */}
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-0.5">
+          {passwordRules.map((rule) => (
+            <div
+              key={rule.label}
+              className={`flex items-center gap-1 text-[11px] transition-colors ${
+                rule.met ? 'text-[#F4B684]' : 'text-[#6A6660]'
+              }`}
+            >
+              <Check
+                className={`h-3 w-3 shrink-0 ${
+                  rule.met ? 'opacity-100' : 'opacity-35'
                 }`}
-              >
-                <Check
-                  className={`h-3 w-3 shrink-0 ${
-                    rule.met ? 'opacity-100' : 'opacity-30'
-                  }`}
-                />
-                <span className="truncate">{rule.label}</span>
-              </div>
-            ))}
-          </div>
+              />
+              <span>{rule.label}</span>
+            </div>
+          ))}
         </div>
 
         {error && (
           <div
             role="alert"
-            className="rounded-xl border border-rose-500/35 bg-rose-500/12 px-3.5 py-2.5 text-xs text-rose-200"
+            className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-200"
           >
             {error}
           </div>
         )}
 
+        {/* Warm Ivory-to-Peach Gradient Pill CTA */}
         <button
           type="submit"
           disabled={submitting}
-          className="w-full rounded-xl bg-[#A16EE8] py-2.5 text-sm font-semibold text-slate-950 shadow-lg shadow-[#A16EE8]/20 hover:bg-[#b589f2] transition-colors cursor-pointer disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2BEBE]"
+          className="mt-2 h-12 w-full rounded-full bg-gradient-to-r from-[#ECE6DC] via-[#F4D8BE] to-[#F4B684] text-sm font-semibold text-[#141416] shadow-[0_8px_24px_rgba(244,182,132,0.2)] hover:brightness-105 active:scale-[0.99] transition-all cursor-pointer disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4B684]"
         >
-          {submitting ? 'Creating account…' : 'Create Account'}
+          {submitting ? 'Creating account…' : 'Create account'}
         </button>
-
-        <p className="text-center text-xs text-slate-400 pt-1">
-          Already have an account?{' '}
-          <button
-            type="button"
-            onClick={onSwitchToSignIn}
-            className="font-semibold text-[#C4B5FD] hover:text-[#F2BEBE] transition-colors cursor-pointer"
-          >
-            Sign in
-          </button>
-        </p>
       </form>
 
       <GoogleAuthModal
