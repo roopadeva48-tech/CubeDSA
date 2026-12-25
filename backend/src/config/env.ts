@@ -15,6 +15,7 @@ export interface EnvConfig {
   geminiApiKey: string;
   geminiModel: string;
   appUrl: string;
+  authSecret: string;
 }
 
 const rawPort = Number(process.env.PORT ?? 4000);
@@ -30,4 +31,5 @@ export const env: EnvConfig = {
   geminiApiKey: process.env.GEMINI_API_KEY?.trim() ?? '',
   geminiModel: process.env.GEMINI_MODEL?.trim() || 'gemini-2.5-flash',
   appUrl: process.env.APP_URL?.trim() || 'http://localhost:3000',
+  authSecret: process.env.AUTH_SECRET?.trim() || 'cubedsa-local-dev-secret',
 };

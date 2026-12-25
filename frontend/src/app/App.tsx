@@ -68,6 +68,24 @@ import { StepNarrator } from '../components/hud/StepNarrator';
 import { ColorLegend } from '../components/hud/ColorLegend';
 import { RightInspector } from '../components/hud/RightInspector';
 import { PlaybackDock } from '../components/hud/PlaybackDock';
+import { AccountBar } from '../components/hud/AccountBar';
+import { SignInPage } from '../components/auth/SignInPage';
+import { SignUpPage } from '../components/auth/SignUpPage';
+import {
+  AuthSession,
+  authService,
+  clearSession,
+  loadSession,
+} from '../services/authService';
+
+type AppRoute = 'visualizer' | 'signin' | 'signup';
+
+function parseRoute(pathname: string): AppRoute {
+  const clean = pathname.replace(/\/+$/, '').toLowerCase() || '/';
+  if (clean === '/login' || clean === '/signin') return 'signin';
+  if (clean === '/register' || clean === '/signup') return 'signup';
+  return 'visualizer';
+}
 
 function generateUniqueRandoms(count: number, min = 5, max = 96, sorted = false): number[] {
   const pool = new Set<number>();
@@ -79,6 +97,12 @@ function generateUniqueRandoms(count: number, min = 5, max = 96, sorted = false)
 }
 
 export default function App() {
+  const [route, setRoute] = useState<AppRoute>(() =>
+    typeof window !== 'undefined' ? parseRoute(window.location.pathname) : 'visualizer'
+  );
+  const [session, setSession] = useState<AuthSession | null>(() =>
+    typeof window !== 'undefined' ? loadSession() : null
+  );
   const [mode, setMode] = useState<VisualizerMode>('lattice');
   const [algorithm, setAlgorithm] = useState<AlgorithmId>('astar');
 
@@ -616,8 +640,54 @@ export default function App() {
     setStepIndex(idx);
   }, []);
 
+  const navigateTo = useCallback((nextRoute: AppRoute) => {
+    const path =
+      nextRoute === 'signin'
+        ? '/login'
+        : nextRoute === 'signup'
+          ? '/register'
+          : '/';
+    if (window.location.pathname !== path) {
+      window.history.pushState({}, '', path);
+    }
+    setRoute(nextRoute);
+    setIsPlaying(false);
+  }, []);
+
+  useEffect(() => {
+    const onPopState = () => {
+      setRoute(parseRoute(window.location.pathname));
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    authService.restoreSession().then((restored) => {
+      if (active) setSession(restored);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const handleAuthSuccess = useCallback(
+    (newSession: AuthSession) => {
+      setSession(newSession);
+      navigateTo('visualizer');
+    },
+    [navigateTo]
+  );
+
+  const handleSignOut = useCallback(() => {
+    clearSession();
+    setSession(null);
+  }, []);
+
   // Keyboard shortcuts
   useEffect(() => {
+    if (route !== 'visualizer') return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (
         e.target instanceof HTMLInputElement ||
@@ -642,7 +712,7 @@ export default function App() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [handleTogglePlay, handleStepForward, handleStepBack, handleReset]);
+  }, [route, handleTogglePlay, handleStepForward, handleStepBack, handleReset]);
 
   const showTargetHighlight =
     mode === 'bst' ||
@@ -652,6 +722,26 @@ export default function App() {
     mode === 'queue' ||
     mode === 'binary-search' ||
     mode === 'linear-search';
+
+  if (route === 'signin') {
+    return (
+      <SignInPage
+        onSuccess={handleAuthSuccess}
+        onSwitchToSignUp={() => navigateTo('signup')}
+        onBackToVisualizer={() => navigateTo('visualizer')}
+      />
+    );
+  }
+
+  if (route === 'signup') {
+    return (
+      <SignUpPage
+        onSuccess={handleAuthSuccess}
+        onSwitchToSignIn={() => navigateTo('signin')}
+        onBackToVisualizer={() => navigateTo('visualizer')}
+      />
+    );
+  }
 
   return (
     <main className="relative h-screen w-screen overflow-hidden bg-[#07070F]">
@@ -671,7 +761,14 @@ export default function App() {
       <div className="pointer-events-none fixed inset-0 z-10 flex flex-col justify-between p-4">
         {/* Top Row: Left Topic Dropdown & Controls | Center Step Narrator | Right Inspector */}
         <div className="flex items-start justify-between gap-4">
-          <div className="shrink-0">
+          <div className="flex flex-col gap-2.5 shrink-0">
+            <AccountBar
+              glassClass={glassClass}
+              session={session}
+              onNavigateSignIn={() => navigateTo('signin')}
+              onNavigateSignUp={() => navigateTo('signup')}
+              onSignOut={handleSignOut}
+            />
             <TopLeftControls
               glassClass={glassClass}
               mode={mode}
