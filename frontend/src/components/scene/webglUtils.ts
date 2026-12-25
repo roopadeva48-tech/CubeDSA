@@ -70,17 +70,17 @@ export function createTooltipCanvasTexture(payload: TooltipPayload): {
 
   ctx.clearRect(0, 0, width, height);
 
-  // Dark slate frosted backdrop
+  // Deep plum frosted backdrop
   drawRoundedRect(ctx, 8, 8, width - 16, height - 16, 20);
-  ctx.fillStyle = 'rgba(10, 14, 28, 0.94)';
+  ctx.fillStyle = 'rgba(38, 17, 22, 0.95)';
   ctx.fill();
   ctx.lineWidth = 2;
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
+  ctx.strokeStyle = 'rgba(181, 167, 152, 0.28)';
   ctx.stroke();
 
   // Title
   ctx.font = '700 28px "Plus Jakarta Sans", system-ui, sans-serif';
-  ctx.fillStyle = '#F8FAFC';
+  ctx.fillStyle = '#F2EAE0';
   ctx.textBaseline = 'top';
   ctx.fillText(payload.title, 28, 26);
 
@@ -97,11 +97,11 @@ export function createTooltipCanvasTexture(payload: TooltipPayload): {
   ctx.fill();
 
   ctx.font = '500 21px "Plus Jakarta Sans", system-ui, sans-serif';
-  ctx.fillStyle = '#CBD5E1';
+  ctx.fillStyle = '#EAE0CE';
   ctx.fillText(payload.stateText, 54, 67);
 
   // Hairline divider
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.09)';
+  ctx.strokeStyle = 'rgba(140, 125, 109, 0.25)';
   ctx.lineWidth = 1.5;
   ctx.beginPath();
   ctx.moveTo(28, 108);
@@ -112,11 +112,11 @@ export function createTooltipCanvasTexture(payload: TooltipPayload): {
   let y = 124;
   for (const row of payload.rows) {
     ctx.font = '500 21px "Plus Jakarta Sans", system-ui, sans-serif';
-    ctx.fillStyle = '#94A3B8';
+    ctx.fillStyle = '#B5A798';
     ctx.fillText(row.label, 28, y);
 
     ctx.font = '600 22px "JetBrains Mono", monospace';
-    ctx.fillStyle = '#F8FAFC';
+    ctx.fillStyle = '#F2EAE0';
     const valMetrics = ctx.measureText(row.value);
     ctx.fillText(row.value, width - 28 - valMetrics.width, y);
     y += 38;
@@ -125,7 +125,7 @@ export function createTooltipCanvasTexture(payload: TooltipPayload): {
   // Interaction hint
   if (payload.hint) {
     ctx.font = '500 18px "Plus Jakarta Sans", system-ui, sans-serif';
-    ctx.fillStyle = '#94A3B8';
+    ctx.fillStyle = '#B5A798';
     ctx.fillText(payload.hint, 28, height - 44);
   }
 
@@ -161,10 +161,10 @@ export function getBadgeTexture(
 
   if (bgAlpha > 0) {
     drawRoundedRect(ctx, 14, 14, width - 28, height - 28, 22);
-    ctx.fillStyle = `rgba(9, 13, 26, ${bgAlpha})`;
+    ctx.fillStyle = `rgba(34, 15, 20, ${bgAlpha})`;
     ctx.fill();
     ctx.lineWidth = 3;
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
+    ctx.strokeStyle = 'rgba(181, 167, 152, 0.25)';
     ctx.stroke();
   }
 

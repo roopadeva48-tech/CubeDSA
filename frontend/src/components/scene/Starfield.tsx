@@ -12,11 +12,11 @@ export function Starfield({ count = 1100 }: { count?: number }) {
     const colors = new Float32Array(count * 3);
 
     const palette = [
-      new THREE.Color('#E2E8F0'),
-      new THREE.Color('#C4B5FD'),
-      new THREE.Color('#BAE6FD'),
-      new THREE.Color('#FDE68A'),
-      new THREE.Color('#F2BEBE'),
+      new THREE.Color('#F2EAE0'),
+      new THREE.Color('#EAE0CE'),
+      new THREE.Color('#C5B7A7'),
+      new THREE.Color('#B5A798'),
+      new THREE.Color('#DFC4B8'),
     ];
 
     // Deterministic LCG PRNG for stable starfield across re-renders

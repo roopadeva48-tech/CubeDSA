@@ -1183,8 +1183,8 @@ export function SceneNodesAndEdges({
         <mesh position={[0, -3.25, 0]}>
           <boxGeometry args={[2.6, 0.16, 1.85]} />
           <meshStandardMaterial
-            color="#1E293B"
-            emissive="#A16EE8"
+            color="#381B21"
+            emissive="#8C7D6D"
             emissiveIntensity={0.18}
             roughness={0.4}
             metalness={0.7}
@@ -1198,8 +1198,8 @@ export function SceneNodesAndEdges({
           <mesh position={[0, -0.5, 0.72]}>
             <boxGeometry args={[12.4, 0.08, 0.08]} />
             <meshStandardMaterial
-              color="#334155"
-              emissive="#38BDF8"
+              color="#4A2830"
+              emissive="#B5A798"
               emissiveIntensity={0.25}
               roughness={0.35}
               metalness={0.75}
@@ -1208,8 +1208,8 @@ export function SceneNodesAndEdges({
           <mesh position={[0, -0.5, -0.72]}>
             <boxGeometry args={[12.4, 0.08, 0.08]} />
             <meshStandardMaterial
-              color="#334155"
-              emissive="#38BDF8"
+              color="#4A2830"
+              emissive="#B5A798"
               emissiveIntensity={0.25}
               roughness={0.35}
               metalness={0.75}
@@ -1223,8 +1223,8 @@ export function SceneNodesAndEdges({
         <mesh position={[0, -2.48, 0]}>
           <boxGeometry args={[14.4, 0.12, 1.8]} />
           <meshStandardMaterial
-            color="#0F172A"
-            emissive="#1E293B"
+            color="#2B1419"
+            emissive="#381B21"
             emissiveIntensity={0.3}
             roughness={0.5}
             metalness={0.65}
@@ -1237,9 +1237,9 @@ export function SceneNodesAndEdges({
         <>
           <lineSegments geometry={baseEdgeGeo}>
             <lineBasicMaterial
-              color={mode === 'lattice' ? '#475569' : '#64748B'}
+              color={mode === 'lattice' ? '#8C7D6D' : '#A89987'}
               transparent
-              opacity={mode === 'lattice' ? 0.24 : 0.42}
+              opacity={mode === 'lattice' ? 0.28 : 0.44}
               depthWrite={false}
             />
           </lineSegments>

@@ -41,11 +41,11 @@ export function ColorLegend({ glassClass, mode }: ColorLegendProps) {
       className={`pointer-events-auto w-[288px] rounded-2xl px-4 py-3 shadow-2xl ${glassClass}`}
       aria-label="3D node color legend"
     >
-      <div className="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-white/10">
-        <h2 className="text-xs font-semibold text-slate-200 whitespace-nowrap">
+      <div className="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-[#8C7D6D]/25">
+        <h2 className="text-xs font-semibold text-[#F2EAE0] whitespace-nowrap">
           Color Legend
         </h2>
-        <span className="text-[11px] text-slate-400 truncate">
+        <span className="text-[11px] text-[#B5A798] truncate">
           {getModeSubtitle(mode)}
         </span>
       </div>
@@ -63,10 +63,10 @@ export function ColorLegend({ glassClass, mode }: ColorLegendProps) {
               aria-hidden="true"
             />
             <div className="min-w-0 leading-tight">
-              <div className="text-xs font-medium text-slate-100 truncate">
+              <div className="text-xs font-medium text-[#F2EAE0] truncate">
                 {item.label}
               </div>
-              <div className="text-[10px] text-slate-400 truncate">
+              <div className="text-[10px] text-[#B5A798] truncate">
                 {item.meaning}
               </div>
             </div>

@@ -68,6 +68,25 @@ import { StepNarrator } from '../components/hud/StepNarrator';
 import { ColorLegend } from '../components/hud/ColorLegend';
 import { RightInspector } from '../components/hud/RightInspector';
 import { PlaybackDock } from '../components/hud/PlaybackDock';
+import { AccountBar } from '../components/hud/AccountBar';
+import { SignInPage } from '../components/auth/SignInPage';
+import { SignUpPage } from '../components/auth/SignUpPage';
+import {
+  AuthSession,
+  authService,
+  clearSession,
+  loadSession,
+} from '../services/authService';
+
+type AppRoute = 'visualizer' | 'signin' | 'signup';
+
+function parseRoute(pathname: string, hasSession: boolean): AppRoute {
+  const clean = pathname.replace(/\/+$/, '').toLowerCase() || '/';
+  if (clean === '/login' || clean === '/signin') return 'signin';
+  if (clean === '/register' || clean === '/signup') return 'signup';
+  if (clean === '/visualizer') return 'visualizer';
+  return hasSession ? 'visualizer' : 'signin';
+}
 
 function generateUniqueRandoms(count: number, min = 5, max = 96, sorted = false): number[] {
   const pool = new Set<number>();
@@ -79,6 +98,14 @@ function generateUniqueRandoms(count: number, min = 5, max = 96, sorted = false)
 }
 
 export default function App() {
+  const [session, setSession] = useState<AuthSession | null>(() =>
+    typeof window !== 'undefined' ? loadSession() : null
+  );
+  const [route, setRoute] = useState<AppRoute>(() =>
+    typeof window !== 'undefined'
+      ? parseRoute(window.location.pathname, Boolean(loadSession()))
+      : 'signin'
+  );
   const [mode, setMode] = useState<VisualizerMode>('lattice');
   const [algorithm, setAlgorithm] = useState<AlgorithmId>('astar');
 
@@ -128,8 +155,8 @@ export default function App() {
 
   const glassClass = useMemo(() => {
     return isSoftwareWebGL()
-      ? 'bg-slate-900/90 border border-white/10'
-      : 'bg-slate-900/75 backdrop-blur-md border border-white/10';
+      ? 'bg-[#2A1318]/92 border border-[#8C7D6D]/30'
+      : 'bg-[#2A1318]/80 backdrop-blur-md border border-[#8C7D6D]/25';
   }, []);
 
   // Build active 3D graph structures
@@ -616,8 +643,54 @@ export default function App() {
     setStepIndex(idx);
   }, []);
 
+  const navigateTo = useCallback((nextRoute: AppRoute) => {
+    const path =
+      nextRoute === 'signin'
+        ? '/login'
+        : nextRoute === 'signup'
+          ? '/register'
+          : '/visualizer';
+    if (window.location.pathname !== path) {
+      window.history.pushState({}, '', path);
+    }
+    setRoute(nextRoute);
+    setIsPlaying(false);
+  }, []);
+
+  useEffect(() => {
+    const onPopState = () => {
+      setRoute(parseRoute(window.location.pathname, Boolean(loadSession())));
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    authService.restoreSession().then((restored) => {
+      if (active) setSession(restored);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const handleAuthSuccess = useCallback(
+    (newSession: AuthSession) => {
+      setSession(newSession);
+      navigateTo('visualizer');
+    },
+    [navigateTo]
+  );
+
+  const handleSignOut = useCallback(() => {
+    clearSession();
+    setSession(null);
+  }, []);
+
   // Keyboard shortcuts
   useEffect(() => {
+    if (route !== 'visualizer') return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (
         e.target instanceof HTMLInputElement ||
@@ -642,7 +715,7 @@ export default function App() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [handleTogglePlay, handleStepForward, handleStepBack, handleReset]);
+  }, [route, handleTogglePlay, handleStepForward, handleStepBack, handleReset]);
 
   const showTargetHighlight =
     mode === 'bst' ||
@@ -653,8 +726,28 @@ export default function App() {
     mode === 'binary-search' ||
     mode === 'linear-search';
 
+  if (route === 'signin') {
+    return (
+      <SignInPage
+        onSuccess={handleAuthSuccess}
+        onSwitchToSignUp={() => navigateTo('signup')}
+        onBackToVisualizer={() => navigateTo('visualizer')}
+      />
+    );
+  }
+
+  if (route === 'signup') {
+    return (
+      <SignUpPage
+        onSuccess={handleAuthSuccess}
+        onSwitchToSignIn={() => navigateTo('signin')}
+        onBackToVisualizer={() => navigateTo('visualizer')}
+      />
+    );
+  }
+
   return (
-    <main className="relative h-screen w-screen overflow-hidden bg-[#07070F]">
+    <main className="relative h-screen w-screen overflow-hidden bg-[#1D0C10]">
       {/* Full-screen Interactive 3D Space Canvas */}
       <CubeCanvas
         mode={mode}
@@ -671,7 +764,14 @@ export default function App() {
       <div className="pointer-events-none fixed inset-0 z-10 flex flex-col justify-between p-4">
         {/* Top Row: Left Topic Dropdown & Controls | Center Step Narrator | Right Inspector */}
         <div className="flex items-start justify-between gap-4">
-          <div className="shrink-0">
+          <div className="flex flex-col gap-2.5 shrink-0">
+            <AccountBar
+              glassClass={glassClass}
+              session={session}
+              onNavigateSignIn={() => navigateTo('signin')}
+              onNavigateSignUp={() => navigateTo('signup')}
+              onSignOut={handleSignOut}
+            />
             <TopLeftControls
               glassClass={glassClass}
               mode={mode}
@@ -739,7 +839,7 @@ export default function App() {
 
           <div className="hidden xl:flex w-[288px] shrink-0 justify-end">
             <div
-              className={`pointer-events-auto rounded-xl px-3.5 py-2 text-[11px] text-slate-400 ${glassClass}`}
+              className={`pointer-events-auto rounded-xl px-3.5 py-2 text-[11px] text-[#B5A798] ${glassClass}`}
             >
               Drag to orbit · Scroll to zoom · Right-drag to pan
             </div>
