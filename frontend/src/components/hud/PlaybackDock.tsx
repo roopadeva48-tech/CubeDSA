@@ -52,7 +52,7 @@ export function PlaybackDock({
           onClick={onReset}
           title="Reset to Step 1 (R)"
           aria-label="Reset algorithm"
-          className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A16EE8]"
+          className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#381B21]/85 text-[#EAE0CE] hover:bg-[#49242C] hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAE0CE]/50"
         >
           <RotateCcw className="h-4 w-4" />
         </button>
@@ -63,7 +63,7 @@ export function PlaybackDock({
           disabled={atStart}
           title="Step Backward (Left Arrow)"
           aria-label="Step backward"
-          className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/5 text-slate-200 hover:bg-white/10 hover:text-white disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A16EE8]"
+          className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#381B21]/85 text-[#F2EAE0] hover:bg-[#49242C] hover:text-white disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAE0CE]/50"
         >
           <ChevronLeft className="h-4 w-4" />
         </button>
@@ -73,7 +73,7 @@ export function PlaybackDock({
           onClick={onTogglePlay}
           title={isPlaying ? 'Pause (Space)' : 'Play (Space)'}
           aria-label={isPlaying ? 'Pause playback' : 'Start playback'}
-          className="flex h-9 items-center gap-1.5 rounded-xl bg-[#A16EE8] px-4 text-xs font-semibold text-slate-950 hover:bg-[#b589f2] transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2BEBE]"
+          className="flex h-9 items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#F4EDE1] to-[#C9B8A3] px-4 text-xs font-semibold text-[#231014] hover:brightness-105 transition-all cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAE0CE]"
         >
           {isPlaying ? (
             <>
@@ -94,7 +94,7 @@ export function PlaybackDock({
           disabled={atEnd}
           title="Step Forward (Right Arrow)"
           aria-label="Step forward"
-          className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/5 text-slate-200 hover:bg-white/10 hover:text-white disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A16EE8]"
+          className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#381B21]/85 text-[#F2EAE0] hover:bg-[#49242C] hover:text-white disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAE0CE]/50"
         >
           <ChevronRight className="h-4 w-4" />
         </button>
@@ -111,14 +111,14 @@ export function PlaybackDock({
           aria-label="Algorithm timeline scrubber"
           className="timeline-slider w-full"
         />
-        <span className="font-mono text-xs text-slate-300 tabular-nums whitespace-nowrap shrink-0">
+        <span className="font-mono text-xs text-[#EAE0CE] tabular-nums whitespace-nowrap shrink-0">
           {totalSteps > 0 ? currentStepIndex + 1 : 0}/{totalSteps}
         </span>
       </div>
 
       {/* Speed Selector */}
       <div
-        className="flex items-center rounded-xl bg-slate-950/60 p-1 border border-white/5 shrink-0"
+        className="flex items-center rounded-xl bg-[#1D0C10]/75 p-1 border border-[#8C7D6D]/20 shrink-0"
         role="group"
         aria-label="Execution speed"
       >
@@ -129,8 +129,8 @@ export function PlaybackDock({
             onClick={() => onSpeedChange(opt)}
             className={`rounded-lg px-2 py-1 font-mono text-[11px] font-medium transition-colors cursor-pointer whitespace-nowrap ${
               speed === opt
-                ? 'bg-white/15 text-white'
-                : 'text-slate-400 hover:text-slate-200'
+                ? 'bg-[#EAE0CE]/20 text-[#F2EAE0]'
+                : 'text-[#B5A798] hover:text-[#F2EAE0]'
             }`}
           >
             {opt}x

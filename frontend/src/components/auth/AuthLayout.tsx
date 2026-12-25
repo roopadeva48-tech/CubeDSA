@@ -1,7 +1,8 @@
 import { ReactNode } from 'react';
-import { ArrowRight, Box } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { AuthBackdrop } from './AuthBackdrop';
 import { CrossCubeLogo } from './CrossCube3D';
+import { CubeDsaLogo } from '../brand/CubeDsaLogo';
 import { GoogleIcon } from './GoogleAuthModal';
 
 interface AuthLayoutProps {
@@ -34,7 +35,7 @@ export function AuthLayout({
         <header className="flex items-center justify-between gap-4">
           <div className="inline-flex items-center gap-2">
             <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#8C7D6D]/30 bg-[#2C151A] text-[#EAE0CE]">
-              <Box className="h-4 w-4" />
+              <CubeDsaLogo className="h-5 w-5" fillColor="#2C151A" />
             </span>
             <span className="text-sm font-semibold tracking-tight text-[#F2EAE0]">
               CubeDSA

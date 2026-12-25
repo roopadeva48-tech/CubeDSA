@@ -160,16 +160,16 @@ export function CubeCanvas({
 
   if (contextLost) {
     return (
-      <div className="fixed inset-0 flex items-center justify-center bg-[#07070F] text-slate-300">
-        <div className="rounded-xl border border-white/10 bg-slate-900/80 px-6 py-5 text-center">
-          <p className="text-base font-semibold text-white">3D Viewport Paused</p>
-          <p className="mt-1 text-sm text-slate-400">
+      <div className="fixed inset-0 flex items-center justify-center bg-[#1D0C10] text-[#EAE0CE]">
+        <div className="rounded-2xl border border-[#8C7D6D]/30 bg-[#2A1318]/90 px-6 py-5 text-center">
+          <p className="text-base font-semibold text-[#F2EAE0]">3D Viewport Paused</p>
+          <p className="mt-1 text-sm text-[#B5A798]">
             WebGL context was interrupted. Reloading graphics context…
           </p>
           <button
             type="button"
             onClick={() => setContextLost(false)}
-            className="mt-4 rounded-lg bg-violet-500/20 px-4 py-2 text-xs font-medium text-violet-200 hover:bg-violet-500/30 transition-colors"
+            className="mt-4 rounded-xl bg-[#EAE0CE] px-4 py-2 text-xs font-semibold text-[#231014] hover:bg-[#F4EDE1] transition-colors cursor-pointer"
           >
             Restore 3D Viewport
           </button>
@@ -179,7 +179,7 @@ export function CubeCanvas({
   }
 
   return (
-    <div className="fixed inset-0 h-full w-full bg-[#07070F]">
+    <div className="fixed inset-0 h-full w-full bg-[#1D0C10]">
       <Canvas
         dpr={isSoftwareGl ? 1 : [1, 2]}
         camera={{
@@ -206,33 +206,33 @@ export function CubeCanvas({
           });
         }}
       >
-        <color attach="background" args={['#07070F']} />
-        <fogExp2 attach="fog" args={['#07070F', 0.015]} />
+        <color attach="background" args={['#1D0C10']} />
+        <fogExp2 attach="fog" args={['#1D0C10', 0.015]} />
 
         <StudioEnvironment />
 
-        <ambientLight intensity={0.48} color="#CBD5E1" />
-        <hemisphereLight args={['#C4B5FD', '#0F172A', 0.65]} />
+        <ambientLight intensity={0.5} color="#EAE0CE" />
+        <hemisphereLight args={['#F2EAE0', '#1D0C10', 0.7]} />
         <pointLight
           position={[12, 14, 12]}
           intensity={95}
           distance={48}
           decay={1.7}
-          color="#FDE8E8"
+          color="#F4EDE1"
         />
         <pointLight
           position={[-12, -8, -10]}
           intensity={70}
           distance={48}
           decay={1.7}
-          color="#BAE6FD"
+          color="#D6C4AE"
         />
         <pointLight
           position={[0, 10, -14]}
           intensity={45}
           distance={42}
           decay={1.7}
-          color="#A16EE8"
+          color="#B5A798"
         />
 
         <Starfield count={1050} />

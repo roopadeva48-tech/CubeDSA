@@ -155,8 +155,8 @@ export default function App() {
 
   const glassClass = useMemo(() => {
     return isSoftwareWebGL()
-      ? 'bg-slate-900/90 border border-white/10'
-      : 'bg-slate-900/75 backdrop-blur-md border border-white/10';
+      ? 'bg-[#2A1318]/92 border border-[#8C7D6D]/30'
+      : 'bg-[#2A1318]/80 backdrop-blur-md border border-[#8C7D6D]/25';
   }, []);
 
   // Build active 3D graph structures
@@ -747,7 +747,7 @@ export default function App() {
   }
 
   return (
-    <main className="relative h-screen w-screen overflow-hidden bg-[#07070F]">
+    <main className="relative h-screen w-screen overflow-hidden bg-[#1D0C10]">
       {/* Full-screen Interactive 3D Space Canvas */}
       <CubeCanvas
         mode={mode}
@@ -839,7 +839,7 @@ export default function App() {
 
           <div className="hidden xl:flex w-[288px] shrink-0 justify-end">
             <div
-              className={`pointer-events-auto rounded-xl px-3.5 py-2 text-[11px] text-slate-400 ${glassClass}`}
+              className={`pointer-events-auto rounded-xl px-3.5 py-2 text-[11px] text-[#B5A798] ${glassClass}`}
             >
               Drag to orbit · Scroll to zoom · Right-drag to pan
             </div>
