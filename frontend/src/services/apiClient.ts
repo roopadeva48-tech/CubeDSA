@@ -33,6 +33,7 @@ export function isBackendUnavailableError(error: unknown): boolean {
 
 async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(`${API_BASE_URL}${path}`, {
+    credentials: 'include',
     headers: {
       'Content-Type': 'application/json',
       ...(init?.headers ?? {}),
@@ -44,9 +45,16 @@ async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
     let errorMessage = `Request failed with status ${response.status}`;
     let errorCode: string | undefined;
     try {
-      const body = (await response.json()) as ApiErrorResponse;
+      const body = (await response.json()) as ApiErrorResponse & {
+        message?: string;
+        detail?: string;
+      };
       if (body?.error) {
         errorMessage = body.error;
+      } else if (body?.message) {
+        errorMessage = body.message;
+      } else if (body?.detail) {
+        errorMessage = body.detail;
       }
       errorCode = body?.code;
     } catch {
@@ -70,18 +78,34 @@ export const apiClient = {
     });
   },
 
-  signUp(payload: SignUpRequest): Promise<AuthResponse> {
-    return requestJson<AuthResponse>('/auth/signup', {
-      method: 'POST',
-      body: JSON.stringify(payload),
-    });
+  async signUp(payload: SignUpRequest): Promise<AuthResponse> {
+    const res = await requestJson<{ access_token: string; user: AuthResponse['user'] }>(
+      '/v1/auth/register',
+      {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      }
+    );
+    return { token: res.access_token, user: res.user };
   },
 
-  signIn(payload: SignInRequest): Promise<AuthResponse> {
-    return requestJson<AuthResponse>('/auth/signin', {
-      method: 'POST',
-      body: JSON.stringify(payload),
-    });
+  async signIn(payload: SignInRequest): Promise<AuthResponse> {
+    const raw = payload as unknown as {
+      email?: string;
+      identifier?: string;
+      password: string;
+    };
+    const res = await requestJson<{ access_token: string; user: AuthResponse['user'] }>(
+      '/v1/auth/login',
+      {
+        method: 'POST',
+        body: JSON.stringify({
+          email: raw.email ?? raw.identifier ?? '',
+          password: raw.password,
+        }),
+      }
+    );
+    return { token: res.access_token, user: res.user };
   },
 
   googleAuth(payload: GoogleAuthRequest): Promise<AuthResponse> {
@@ -91,11 +115,12 @@ export const apiClient = {
     });
   },
 
-  getMe(token: string): Promise<AuthMeResponse> {
-    return requestJson<AuthMeResponse>('/auth/me', {
+  async getMe(token: string): Promise<AuthMeResponse> {
+    const user = await requestJson<AuthResponse['user']>('/v1/users/me', {
       headers: {
         Authorization: `Bearer ${token}`,
       },
     });
+    return { user };
   },
 };
