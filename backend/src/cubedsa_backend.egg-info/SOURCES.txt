@@ -4,3 +4,7 @@ src/cubedsa_backend.egg-info/SOURCES.txt
 src/cubedsa_backend.egg-info/dependency_links.txt
 src/cubedsa_backend.egg-info/requires.txt
 src/cubedsa_backend.egg-info/top_level.txt
+tests/test_api_v1.py
+tests/test_auth_full.py
+tests/test_auth_security.py
+tests/test_no_api_leaks.py
